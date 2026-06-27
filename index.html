@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kultur Kiosk – Jungbusch Mannheim · 12.07.2026</title>
+  <meta name="description" content="Kultur Kiosk im Jungbusch, Mannheim. Kunst, Fotografie, Handmade, Mode, Food, Musik, Workshops & Lesung – alles an einem Ort. Sonntag, 12. Juli 2026, 13–19 Uhr, Holzstraße 11. Eintritt frei." />
+
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+  <!-- Open Graph (WhatsApp, Facebook, …) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Kultur Kiosk – Jungbusch Mannheim" />
+  <meta property="og:description" content="Kunst, Fotografie, Handmade, Mode, Food, Musik, Workshops & Lesung – alles an einem Ort. So 12.07.2026, 13–19 Uhr · Holzstraße 11. Eintritt frei." />
+  <meta property="og:image" content="og-image.png" />
+  <meta property="og:locale" content="de_DE" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Kultur Kiosk – Jungbusch Mannheim" />
+  <meta name="twitter:description" content="Kunst, Fotografie, Handmade, Mode, Food, Musik, Workshops & Lesung. So 12.07.2026, 13–19 Uhr · Holzstraße 11. Eintritt frei." />
+  <meta name="twitter:image" content="og-image.png" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0D0D0D;
+      --surface: #141414;
+      --card: #1A1A1A;
+      --border: #2A2A2A;
+      --accent: #E8E020;
+      --accent-dim: rgba(232, 224, 32, 0.12);
+      --text: #F0F0F0;
+      --muted: #888;
+      --grid-color: rgba(255,255,255,0.03);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── Grid Overlay ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--grid-color) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Utility ── */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 3px 10px;
+      border-radius: 2px;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--border);
+      background: rgba(13,13,13,0.88);
+      backdrop-filter: blur(12px);
+    }
+
+    nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+
+    .nav-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .nav-logo span { color: var(--accent); }
+
+    .nav-date {
+      font-size: 13px;
+      color: var(--muted);
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      position: relative;
+      padding: 100px 0 80px;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    /* Big decorative grid squares behind hero */
+    .hero::after {
+      content: '';
+      position: absolute;
+      right: -60px;
+      top: 20px;
+      width: 420px;
+      height: 420px;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px;
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      font-size: clamp(52px, 9vw, 108px);
+      line-height: 0.92;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+    }
+
+    .hero h1 .kiosk {
+      color: var(--accent);
+      display: block;
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 440px;
+      margin-bottom: 48px;
+      line-height: 1.7;
+    }
+
+    /* Info boxes */
+    .hero-info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      max-width: 640px;
+    }
+
+    .hero-info-item {
+      background: var(--bg);
+      padding: 20px 24px;
+    }
+
+    .hero-info-item .label {
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .hero-info-item .value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+      color: var(--text);
+    }
+
+    /* ── Categories ── */
+    .categories {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .section-header h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .cat-item {
+      background: var(--bg);
+      padding: 28px 20px;
+      position: relative;
+      transition: background 0.2s;
+    }
+
+    .cat-item:hover {
+      background: var(--accent-dim);
+    }
+
+    .cat-item::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px;
+      height: 100%;
+      background: var(--accent);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .cat-item:hover::before { opacity: 1; }
+
+    .cat-icon {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .cat-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    /* ── Workshops ── */
+    .workshops {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .workshop-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .workshop-card {
+      background: var(--card);
+      padding: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* subtle corner grid on each card */
+    .workshop-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; right: 0;
+      width: 120px; height: 120px;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 20px 20px;
+      opacity: 0.6;
+    }
+
+    .workshop-card .tag { margin-bottom: 20px; }
+
+    .workshop-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      font-size: 28px;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+
+    .workshop-card p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 28px;
+      max-width: 340px;
+    }
+
+    .workshop-details {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 32px;
+    }
+
+    .detail-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .detail-row .d-label {
+      color: var(--muted);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      width: 80px;
+      flex-shrink: 0;
+    }
+
+    .detail-row .d-value {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .btn {
+      display: inline-block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 12px 24px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      transition: background 0.15s, color 0.15s;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn:hover {
+      background: var(--accent);
+      color: var(--bg);
+    }
+
+    /* ── Location ── */
+    .location {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .location-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .location-text {
+      background: var(--card);
+      padding: 48px 40px;
+    }
+
+    .location-text h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      font-size: 36px;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .location-text .address {
+      font-size: 17px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .location-text .address strong {
+      color: var(--text);
+      display: block;
+      font-size: 20px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .address-link {
+      text-decoration: none;
+      display: inline-block;
+      transition: opacity 0.15s;
+    }
+    .address-link:hover { opacity: 0.75; }
+    .address-link:hover .address strong { color: var(--accent); }
+
+    .location-map {
+      background: var(--surface);
+      padding: 48px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      grid-template-rows: repeat(4, 32px);
+      gap: 4px;
+    }
+
+    .map-block {
+      background: var(--border);
+      border-radius: 1px;
+    }
+
+    .map-block.highlight {
+      background: var(--accent);
+    }
+
+    .map-block.tall { grid-row: span 2; }
+    .map-block.wide { grid-column: span 2; }
+
+    .map-label {
+      margin-top: 16px;
+      font-size: 12px;
+      color: var(--muted);
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* ── Sponsors ── */
+    .sponsors {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sponsor-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .sponsor-item {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      letter-spacing: 0.04em;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .sponsor-item:hover {
+      color: var(--text);
+      border-color: var(--muted);
+    }
+
+    /* ── Footer ── */
+    footer {
+      padding: 32px 0;
+    }
+
+    footer .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .footer-logo span { color: var(--accent); }
+
+    footer p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .cat-grid { grid-template-columns: repeat(2, 1fr); }
+      .workshop-grid { grid-template-columns: 1fr; }
+      .location-inner { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 56px; }
+      .workshop-card { padding: 28px 24px; }
+      .location-text, .location-map { padding: 32px 24px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav>
+    <div class="container">
+      <div class="nav-logo">KULTUR <span>KIOSK</span></div>
+      <div class="nav-date">So 12.07.2026 · 13–19 Uhr</div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-eyebrow">
+        <span class="tag">Jungbusch · Mannheim</span>
+      </div>
+      <h1>
+        KULTUR
+        <span class="kiosk">KIOSK</span>
+      </h1>
+      <p class="hero-sub">
+        Kunst, Fotografie, Handmade, Mode, Food, Musik, Workshops, Lesung –
+        alles an einem Ort. Ein Tag. Ein Viertel. Eine Energie.
+      </p>
+      <div class="hero-info-grid">
+        <div class="hero-info-item">
+          <div class="label">Datum</div>
+          <div class="value">12. Juli 2026</div>
+        </div>
+        <div class="hero-info-item">
+          <div class="label">Zeit</div>
+          <div class="value">13 – 19 Uhr</div>
+        </div>
+        <div class="hero-info-item">
+          <div class="label">Eintritt</div>
+          <div class="value">Frei</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="categories">
+    <div class="container">
+      <div class="section-header">
+        <h2>Was dich erwartet</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="cat-grid">
+        <div class="cat-item">
+          <div class="cat-icon">🎨</div>
+          <div class="cat-name">Kunst</div>
+        </div>
+        <div class="cat-item">
+          <div class="cat-icon">📷</div>
+          <div class="cat-name">Fotografie</div>
+        </div>
+        <div class="cat-item">
+          <div class="cat-icon">🧵</div>
+          <div class="cat-name">Handmade</div>
+        </div>
+        <div class="cat-item">
+          <div class="cat-icon">👗</div>
+          <div class="cat-name">Mode</div>
+        </div>
+        <div class="cat-item">
+          <div class="cat-icon">🍜</div>
+          <div class="cat-name">Food</div>
+        </div>
+        <div class="cat-item">
+          <div class="cat-icon">🎵</div>
+          <div class="cat-name">Musik</div>
+        </div>
+        <div class="cat-item">
+          <div class="cat-icon">🛠</div>
+          <div class="cat-name">Workshops</div>
+        </div>
+        <div class="cat-item">
+          <div class="cat-icon">📖</div>
+          <div class="cat-name">Lesung</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Workshops -->
+  <section class="workshops">
+    <div class="container">
+      <div class="section-header">
+        <h2>Workshops</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="workshop-grid">
+
+        <!-- DJ Workshop -->
+        <div class="workshop-card">
+          <span class="tag">Ferry Tales · Live Musik</span>
+          <h3>Beginner DJ Workshop</h3>
+          <p>
+            Du liebst Musik und willst wissen, wie DJs ihre Beats mixen?
+            In 3 Stunden lernst du Technik, Mixing und die Grundlagen
+            des digitalen DJings – direkt zum Ausprobieren.
+          </p>
+          <div class="workshop-details">
+            <div class="detail-row">
+              <span class="d-label">Dauer</span>
+              <span class="d-value">3 Stunden</span>
+            </div>
+            <div class="detail-row">
+              <span class="d-label">Gruppe</span>
+              <span class="d-value">Max. 4 Teilnehmer</span>
+            </div>
+            <div class="detail-row">
+              <span class="d-label">Termin</span>
+              <span class="d-value">Nachmittags – nach Absprache</span>
+            </div>
+            <div class="detail-row">
+              <span class="d-label">Ort</span>
+              <span class="d-value">Holzstraße 11, 68159 Mannheim</span>
+            </div>
+          </div>
+          <a href="mailto:ferrytalesmusik.info@gmail.com?subject=Anmeldung%20Beginner%20DJ%20Workshop" class="btn" aria-label="Per E-Mail zum Beginner DJ Workshop anmelden">Jetzt anmelden</a>
+        </div>
+
+        <!-- Foto Workshop -->
+        <div class="workshop-card">
+          <span class="tag">Analoger Fotografie-Workshop</span>
+          <h3>Von der Fotografie zum Bild</h3>
+          <p>
+            Erlebe analoge Schwarz-Weiß-Fotografie von Grund auf. Unter
+            Leitung von Künstlerin Bianca Staff: Fotos aufnehmen, Negative
+            entwickeln, Prints in der Dunkelkammer erstellen.
+          </p>
+          <div class="workshop-details">
+            <div class="detail-row">
+              <span class="d-label">Dauer</span>
+              <span class="d-value">5 Stunden</span>
+            </div>
+            <div class="detail-row">
+              <span class="d-label">Kosten</span>
+              <span class="d-value">75 € inkl. Material</span>
+            </div>
+            <div class="detail-row">
+              <span class="d-label">Level</span>
+              <span class="d-value">Anfänger &amp; Fortgeschrittene</span>
+            </div>
+            <div class="detail-row">
+              <span class="d-label">Termin</span>
+              <span class="d-value">Nach Vereinbarung</span>
+            </div>
+          </div>
+          <a href="mailto:b.staff@gmx.de?subject=Anfrage%20Analoger%20Fotografie-Workshop" class="btn" aria-label="Per E-Mail einen Termin für den Fotografie-Workshop anfragen">Termin anfragen</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Location -->
+  <section class="location">
+    <div class="container">
+      <div class="section-header">
+        <h2>Wo zu finden</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="location-inner">
+        <div class="location-text">
+          <h2>Jungbusch,<br>Mannheim.</h2>
+          <a class="address-link"
+             href="https://www.google.com/maps/search/?api=1&amp;query=Holzstra%C3%9Fe%2011%2C%2068159%20Mannheim"
+             target="_blank" rel="noopener"
+             aria-label="Holzstraße 11, 68159 Mannheim in Google Maps öffnen">
+            <span class="address">
+              <strong>Holzstraße 11</strong>
+              68159 Mannheim
+            </span>
+          </a>
+          <p style="margin-top:24px; font-size:13px; color:var(--muted); line-height:1.7;">
+            Mitten im Jungbusch – einem der kreativsten Viertel der Stadt.
+            Öffnungszeiten: Sonntag, 12. Juli 2026, 13 bis 19 Uhr.
+          </p>
+          <a class="btn"
+             href="https://www.google.com/maps/dir/?api=1&amp;destination=Holzstra%C3%9Fe%2011%2C%2068159%20Mannheim"
+             target="_blank" rel="noopener"
+             style="margin-top:28px;">Route planen →</a>
+        </div>
+        <div class="location-map">
+          <!-- Abstract grid "map" as decorative element -->
+          <div class="map-grid">
+            <div class="map-block wide"></div>
+            <div class="map-block"></div>
+            <div class="map-block"></div>
+            <div class="map-block tall"></div>
+            <div class="map-block"></div>
+            <div class="map-block"></div>
+            <div class="map-block wide highlight"></div>
+            <div class="map-block"></div>
+            <div class="map-block wide"></div>
+            <div class="map-block"></div>
+            <div class="map-block"></div>
+            <div class="map-block tall"></div>
+            <div class="map-block wide"></div>
+            <div class="map-block"></div>
+            <div class="map-block"></div>
+            <div class="map-block"></div>
+            <div class="map-block wide"></div>
+            <div class="map-block"></div>
+            <div class="map-block"></div>
+            <div class="map-block"></div>
+          </div>
+          <div class="map-label">↑ Holzstraße 11, Jungbusch</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sponsors -->
+  <section class="sponsors">
+    <div class="container">
+      <div class="section-header">
+        <h2>Mit freundlicher Unterstützung</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="sponsor-list">
+        <div class="sponsor-item">ARTeM</div>
+        <div class="sponsor-item">Ferry Tales</div>
+        <div class="sponsor-item">68 Gallery / Workspace</div>
+        <div class="sponsor-item">Mannheim DEW</div>
+        <div class="sponsor-item">KuVie</div>
+        <div class="sponsor-item">Verlag Waldkirch</div>
+        <div class="sponsor-item">Metzgerei Fehrenbacher</div>
+        <div class="sponsor-item">Jochen Cooks</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-logo">KULTUR <span>KIOSK</span></div>
+      <p>Jungbusch · Mannheim · 12.07.2026</p>
+      <p style="color:#444; font-size:11px;">Flyer: benyhill.cc</p>
+    </div>
+  </footer>
+
+</body>
+</html>
